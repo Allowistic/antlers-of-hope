@@ -45,6 +45,26 @@
             background-color: rgba(26, 31, 36, 0.96);
             backdrop-filter: blur(12px);
         }
+
+        /* Easy-read type pass (2026-12-16): bigger base size, no tiny text */
+        html {
+            font-size: 18px;
+        }
+        body {
+            line-height: 1.65;
+        }
+        .text-xs {
+            font-size: 0.875rem !important;
+            line-height: 1.4 !important;
+        }
+        .text-sm {
+            font-size: 1rem !important;
+            line-height: 1.55 !important;
+        }
+        /* Grid children may shrink so big headings wrap instead of pushing the page wide */
+        .grid > * {
+            min-width: 0;
+        }
     </style>
 </head>
 <body class="bg-[#1A1F24] text-[#F4EDE3]">

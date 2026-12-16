@@ -257,6 +257,26 @@
                 letter-spacing: -0.02em;
             }
         }
+
+        /* Easy-read type pass (2026-12-16): bigger base size, no tiny text */
+        html {
+            font-size: 18px;
+        }
+        body {
+            line-height: 1.65;
+        }
+        .text-xs {
+            font-size: 0.875rem !important;
+            line-height: 1.4 !important;
+        }
+        .text-sm {
+            font-size: 1rem !important;
+            line-height: 1.55 !important;
+        }
+        /* Grid children may shrink so big headings wrap instead of pushing the page wide */
+        .grid > * {
+            min-width: 0;
+        }
     </style>
 </head>
 <body class="tail-container bg-[#1A1F24] text-[#F4EDE3] overflow-x-hidden">
@@ -454,7 +474,7 @@
                     <h3 class="text-3xl leading-tight tracking-tight text-white mb-6">From the grill to the cause.</h3>
                     <p class="text-[#D9D0C3] text-[14.5px] leading-relaxed">A portion of every dollar spent at Antlers of Hope supports HOPE Inc. — funding direct aid, benefit dinners, and the future Big Red Barn event center and small RV park that will serve even more families.</p>
                     
-                    <div class="mt-7 pt-6 border-t border-white/10 text-xs tracking-wider flex gap-x-6 text-[#C68E42]">
+                    <div class="mt-7 pt-6 border-t border-white/10 text-xs tracking-wider flex flex-wrap gap-x-6 gap-y-2 text-[#C68E42]">
                         <div>FOOD</div>
                         <div>MUSIC</div>
                         <div>COMMUNITY</div>
