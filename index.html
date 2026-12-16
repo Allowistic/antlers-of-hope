@@ -215,12 +215,6 @@
             box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
         }
 
-        .roadhouse-bg {
-            background-image: url('images/interior-dollar-bills.jpg');
-            background-size: cover;
-            background-position: center;
-        }
-
         .section-divider {
             height: 1px;
             background: linear-gradient(90deg, transparent, #6B4E31, transparent);
@@ -229,6 +223,29 @@
         .small-town {
             font-style: italic;
             opacity: 0.85;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        /* Menu tab strip: swipe-scrollable on small screens, scrollbar hidden */
+        .menu-tabs {
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .menu-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Section headings scale down on phones instead of crowding the screen */
+        @media (max-width: 767px) {
+            .section-heading {
+                font-size: 2.45rem;
+                line-height: 1.05;
+                letter-spacing: -0.02em;
+            }
         }
     </style>
 </head>
@@ -320,7 +337,7 @@
     </nav>
 
     <!-- HERO -->
-    <header class="relative h-[100dvh] min-h-[680px] flex items-center justify-center pt-20">
+    <header class="relative h-[100dvh] min-h-[560px] sm:min-h-[680px] flex items-center justify-center pt-20">
         <div class="absolute inset-0">
             <img src="images/exterior-hero.jpg" alt="Antlers of Hope exterior at golden hour on Highway 190, rustic wooden building glowing with warm light against the Sierra Nevada foothills" 
                  class="w-full h-full object-cover">
@@ -335,7 +352,7 @@
                     <span class="text-xs uppercase tracking-[3px] font-medium text-white/90">ON THE MIGHTY 190 • PORTERVILLE, CA</span>
                 </div>
                 
-                <h1 class="western-heading text-[72px] sm:text-[88px] md:text-[96px] leading-[0.88] tracking-[-4.2px] font-bold text-white mb-4">
+                <h1 class="western-heading text-[54px] sm:text-[88px] md:text-[96px] leading-[0.88] tracking-[-2.5px] sm:tracking-[-4.2px] font-bold text-white mb-4">
                     ANTLERS<br>OF HOPE
                 </h1>
                 
@@ -371,7 +388,7 @@
         
         <!-- Bottom bar info -->
         <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#1A1F24] to-transparent flex items-center justify-center">
-            <div class="flex items-center gap-x-8 text-xs tracking-widest text-white/50">
+            <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 px-4 text-center text-xs tracking-widest text-white/50">
                 <div>30990 HWY 190</div>
                 <div class="hidden sm:block w-px h-3 bg-white/20"></div>
                 <div>SUN–WED 11AM–9PM • THU MIDNIGHT • FRI–SAT 2AM</div>
@@ -446,13 +463,13 @@
                     <div class="text-[#C68E42] uppercase tracking-[3px] text-xs font-medium mb-1">STEP INSIDE</div>
                     <h2 class="section-heading text-6xl tracking-[-2px] leading-none text-white">The Bar & Grill</h2>
                 </div>
-                <p class="max-w-md text-[#D9D0C3] mt-3 lg:mt-1 lg:ml-auto text-[15px]">A laid-back, dollar-bill-covered gathering place where locals feel at home and travelers find an unexpected gem on the 190.</p>
+                <p class="max-w-md text-[#D9D0C3] mt-3 lg:mt-1 lg:ml-auto text-[15px]">A laid-back gathering place where locals feel at home and travelers find an unexpected gem on the 190.</p>
             </div>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-4">
                 <!-- Large interior image - Using real venue photo -->
                 <div class="lg:col-span-7 rounded-sm overflow-hidden border border-white/10 shadow-2xl">
-                    <img src="images/interior-bar-wide.jpg" alt="Inside Antlers of Hope Bar & Grill — dollar bills covering the walls, pool tables, warm lighting, and authentic community atmosphere" class="w-full h-full object-cover aspect-[16/10]">
+                    <img src="images/interior-bar-wide.jpg" alt="Inside Antlers of Hope Bar & Grill — pool tables, warm lighting, and authentic community atmosphere" class="w-full h-full object-cover aspect-[16/10]">
                 </div>
                 
                 <div class="lg:col-span-5 space-y-4">
@@ -460,7 +477,7 @@
                         <div class="bg-[#242A30] p-6 rounded-sm border border-white/10">
                             <div class="text-[#C68E42] text-xs uppercase tracking-widest mb-3">THE VIBE</div>
                             <ul class="space-y-[13px] text-sm text-[#E8DFD3]">
-                                <li class="flex gap-x-2"><span class="text-[#C68E42] mt-px">•</span> Dollar bills on every wall</li>
+                                <li class="flex gap-x-2"><span class="text-[#C68E42] mt-px">•</span> Fresh new look inside</li>
                                 <li class="flex gap-x-2"><span class="text-[#C68E42] mt-px">•</span> Pool tables &amp; big screens</li>
                                 <li class="flex gap-x-2"><span class="text-[#C68E42] mt-px">•</span> Outdoor patio stage</li>
                                 <li class="flex gap-x-2"><span class="text-[#C68E42] mt-px">•</span> Friendly, no-frills locals</li>
@@ -498,19 +515,19 @@
         </div>
         
         <!-- Menu Tabs -->
-        <div class="flex border-b border-white/15 mb-8">
-            <button onclick="filterMenu('all')" class="menu-tab active px-7 py-3 text-sm font-medium tracking-wide border-b-2 border-[#C68E42] text-white" id="tab-all">ALL</button>
-            <button onclick="filterMenu('appetizers')" class="menu-tab px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-appetizers">APPETIZERS &amp; SIDES</button>
-            <button onclick="filterMenu('burgers')" class="menu-tab px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-burgers">BURGERS</button>
-            <button onclick="filterMenu('sandwiches')" class="menu-tab px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-sandwiches">SANDWICHES</button>
-            <button onclick="filterMenu('tacos')" class="menu-tab px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-tacos">TACOS</button>
+        <div class="menu-tabs flex overflow-x-auto border-b border-white/15 mb-8 -mx-6 px-6 lg:mx-0 lg:px-0">
+            <button onclick="filterMenu('all')" class="menu-tab active whitespace-nowrap shrink-0 px-4 sm:px-7 py-3 text-sm font-medium tracking-wide border-b-2 border-[#C68E42] text-white" id="tab-all">ALL</button>
+            <button onclick="filterMenu('appetizers')" class="menu-tab whitespace-nowrap shrink-0 px-4 sm:px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-appetizers">APPETIZERS &amp; SIDES</button>
+            <button onclick="filterMenu('burgers')" class="menu-tab whitespace-nowrap shrink-0 px-4 sm:px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-burgers">BURGERS</button>
+            <button onclick="filterMenu('sandwiches')" class="menu-tab whitespace-nowrap shrink-0 px-4 sm:px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-sandwiches">SANDWICHES</button>
+            <button onclick="filterMenu('tacos')" class="menu-tab whitespace-nowrap shrink-0 px-4 sm:px-7 py-3 text-sm font-medium tracking-wide text-[#F4EDE3]/80 hover:text-white" id="tab-tacos">TACOS</button>
         </div>
         
         <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-6" id="menu-grid">
 
             <!-- Appetizers / Sides -->
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="appetizers">
-                <img src="images/food-nachos.jpg" class="w-full h-32 object-cover" alt="Loaded Nachos">
+                <img src="images/food-nachos.jpg" class="w-full h-44 md:h-32 object-cover" alt="Loaded Nachos">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div>
@@ -524,7 +541,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="appetizers">
-                <img src="images/food-wings.jpg" class="w-full h-32 object-cover" alt="Chicken Wings">
+                <img src="images/food-wings.jpg" class="w-full h-44 md:h-32 object-cover" alt="Chicken Wings">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Wings (6pc)</div>
@@ -534,7 +551,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="appetizers">
-                <img src="images/food-antler-fries.jpg" class="w-full h-32 object-cover" alt="Antler Fries">
+                <img src="images/food-antler-fries.jpg" class="w-full h-44 md:h-32 object-cover" alt="Antler Fries">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Antler Fries</div>
@@ -545,7 +562,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="appetizers">
-                <img src="images/food-quesadilla.jpg" class="w-full h-32 object-cover" alt="Quesadilla">
+                <img src="images/food-quesadilla.jpg" class="w-full h-44 md:h-32 object-cover" alt="Quesadilla">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Quesadilla</div>
@@ -556,7 +573,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="appetizers">
-                <img src="images/food-3-sliders.jpg" class="w-full h-32 object-cover" alt="3 Sliders">
+                <img src="images/food-3-sliders.jpg" class="w-full h-44 md:h-32 object-cover" alt="3 Sliders">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">3 Sliders</div>
@@ -567,7 +584,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="appetizers">
-                <img src="images/food-garlic-fries-onion-rings.jpg" class="w-full h-32 object-cover" alt="Garlic Fries or Onion Rings">
+                <img src="images/food-garlic-fries-onion-rings.jpg" class="w-full h-44 md:h-32 object-cover" alt="Garlic Fries or Onion Rings">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Garlic Fries or Onion Rings</div>
@@ -579,7 +596,7 @@
 
             <!-- Burgers -->
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="burgers">
-                <img src="images/food-cheeseburger.jpg" class="w-full h-32 object-cover" alt="Cheeseburger">
+                <img src="images/food-cheeseburger.jpg" class="w-full h-44 md:h-32 object-cover" alt="Cheeseburger">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Cheeseburger</div>
@@ -590,7 +607,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="burgers">
-                <img src="images/food-oklahoma-burger.jpg" class="w-full h-32 object-cover" alt="Oklahoma Burger">
+                <img src="images/food-oklahoma-burger.jpg" class="w-full h-44 md:h-32 object-cover" alt="Oklahoma Burger">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Oklahoma Burger</div>
@@ -601,7 +618,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="burgers">
-                <img src="images/food-texas-burger.jpg" class="w-full h-32 object-cover" alt="Texas Burger">
+                <img src="images/food-texas-burger.jpg" class="w-full h-44 md:h-32 object-cover" alt="Texas Burger">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Texas Burger</div>
@@ -612,7 +629,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="burgers">
-                <img src="images/food-tri-tip-burger.jpg" class="w-full h-32 object-cover" alt="Tri-Tip Burger">
+                <img src="images/food-tri-tip-burger.jpg" class="w-full h-44 md:h-32 object-cover" alt="Tri-Tip Burger">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Tri-Tip Burger</div>
@@ -623,7 +640,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="burgers">
-                <img src="images/food-wisconsin-burger.jpg" class="w-full h-32 object-cover" alt="Wisconsin Burger">
+                <img src="images/food-wisconsin-burger.jpg" class="w-full h-44 md:h-32 object-cover" alt="Wisconsin Burger">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Wisconsin Burger</div>
@@ -634,7 +651,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="burgers">
-                <img src="images/food-mushroom-swiss-burger.jpg" class="w-full h-32 object-cover" alt="Mushroom Swiss Burger">
+                <img src="images/food-mushroom-swiss-burger.jpg" class="w-full h-44 md:h-32 object-cover" alt="Mushroom Swiss Burger">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Mushroom Swiss Burger</div>
@@ -646,7 +663,7 @@
 
             <!-- Sandwiches -->
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="sandwiches">
-                <img src="images/food-tri-tip-sandwich.jpg" class="w-full h-32 object-cover" alt="Tri-Tip Sandwich">
+                <img src="images/food-tri-tip-sandwich.jpg" class="w-full h-44 md:h-32 object-cover" alt="Tri-Tip Sandwich">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Tri-Tip Sandwich</div>
@@ -657,7 +674,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="sandwiches">
-                <img src="images/food-spicy-chicken-sandwich.jpg" class="w-full h-32 object-cover" alt="Spicy Chicken Sandwich">
+                <img src="images/food-spicy-chicken-sandwich.jpg" class="w-full h-44 md:h-32 object-cover" alt="Spicy Chicken Sandwich">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Spicy Chicken Sandwich</div>
@@ -669,7 +686,7 @@
 
             <!-- Tacos -->
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="tacos">
-                <img src="images/food-tacos.jpg" class="w-full h-32 object-cover" alt="Tacos">
+                <img src="images/food-tacos.jpg" class="w-full h-44 md:h-32 object-cover" alt="Tacos">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Tacos</div>
@@ -680,7 +697,7 @@
             </div>
 
             <div class="menu-card menu-item bg-[#242A30] border border-white/10 rounded-sm overflow-hidden food-item flex flex-col" data-category="tacos">
-                <img src="images/food-fish-tacos.jpg" class="w-full h-32 object-cover" alt="Fish Tacos">
+                <img src="images/food-fish-tacos.jpg" class="w-full h-44 md:h-32 object-cover" alt="Fish Tacos">
                 <div class="p-5 flex-1 flex flex-col">
                     <div class="flex justify-between items-start mb-2">
                         <div class="font-semibold tracking-tight text-lg">Fish or Shrimp Tacos</div>
@@ -1018,9 +1035,6 @@
                 <img src="images/food-burger.jpg" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="Signature Triple Jalapeño Bacon Cheeseburger with fries and onion rings on rustic wood — hearty, delicious bar food">
             </div>
             <div onclick="showLightbox(this)" class="overflow-hidden rounded-sm border border-white/10">
-                <img src="images/interior-dollar-bills.jpg" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="Authentic interior detail of Antlers of Hope showing dollar bills covering the wooden walls and warm community atmosphere">
-            </div>
-            <div onclick="showLightbox(this)" class="overflow-hidden rounded-sm border border-white/10">
                 <img src="images/exterior-hero.jpg" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="Golden hour exterior view of Antlers of Hope on Highway 190 with the Sierra foothills and Success Lake in the distance">
             </div>
             <div onclick="showLightbox(this)" class="overflow-hidden rounded-sm border border-white/10 sm:col-span-2">
@@ -1280,7 +1294,7 @@
             hideDonateModal();
             
             const successMsg = document.createElement('div');
-            successMsg.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-[#242A30] border border-[#C68E42] text-white px-8 py-4 rounded-sm shadow-2xl flex items-center gap-x-3`;
+            successMsg.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-2rem)] sm:w-auto bg-[#242A30] border border-[#C68E42] text-white px-8 py-4 rounded-sm shadow-2xl flex items-center gap-x-3`;
             
             let msg = amount > 0 
                 ? `Thank you for your $${amount} gift to HOPE.` 
@@ -1318,7 +1332,7 @@
         
         function addToCart(itemName) {
             const msg = document.createElement('div');
-            msg.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-[#242A30] border border-[#C68E42] text-white px-8 py-4 rounded-sm shadow-2xl flex items-center gap-x-3`;
+            msg.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-2rem)] sm:w-auto bg-[#242A30] border border-[#C68E42] text-white px-8 py-4 rounded-sm shadow-2xl flex items-center gap-x-3`;
             msg.innerHTML = `
                 <div class="text-[#C68E42]">✓</div>
                 <div>
@@ -1341,7 +1355,7 @@
             modal.classList.add('hidden');
             
             const success = document.createElement('div');
-            success.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-[#242A30] border border-[#C68E42] text-white px-8 py-4 rounded-sm shadow-2xl`;
+            success.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-2rem)] sm:w-auto bg-[#242A30] border border-[#C68E42] text-white px-8 py-4 rounded-sm shadow-2xl`;
             success.innerHTML = `
                 <div class="flex items-center gap-x-3">
                     <div class="text-[#C68E42]">♥</div>
