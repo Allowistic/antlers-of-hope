@@ -469,7 +469,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-4">
                 <!-- Large interior image - Using real venue photo -->
                 <div class="lg:col-span-7 rounded-sm overflow-hidden border border-white/10 shadow-2xl">
-                    <img src="images/interior-bar-wide.jpg" alt="Inside Antlers of Hope Bar & Grill — the long wood bar lined with stools, pool table in back, warm lighting and string lights overhead" class="w-full h-full object-cover aspect-[16/10]">
+                    <img src="images/interior-bar-wide.jpg?v=2" alt="Inside Antlers of Hope Bar & Grill — the long wood bar lined with stools, pool table in back, warm lighting and string lights overhead" class="w-full h-full object-cover aspect-[16/10]">
                 </div>
                 
                 <div class="lg:col-span-5 space-y-4">
@@ -1035,7 +1035,7 @@
                 <img src="images/food-burger.jpg" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="Signature Triple Jalapeño Bacon Cheeseburger with fries and onion rings on rustic wood — hearty, delicious bar food">
             </div>
             <div onclick="showLightbox(this)" class="overflow-hidden rounded-sm border border-white/10">
-                <img src="images/interior-bar-curved.jpg" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="The curved front of the bar at Antlers of Hope — corrugated tin, wood-paneled walls, bar stools and colorful string lights">
+                <img src="images/interior-bar-curved.jpg?v=2" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="The curved front of the bar at Antlers of Hope — corrugated tin, wood-paneled walls, bar stools and colorful string lights">
             </div>
             <div onclick="showLightbox(this)" class="overflow-hidden rounded-sm border border-white/10">
                 <img src="images/exterior-hero.jpg" class="gallery-img w-full h-full object-cover aspect-[16/10]" alt="Golden hour exterior view of Antlers of Hope on Highway 190 with the Sierra foothills and Success Lake in the distance">
@@ -1449,7 +1449,7 @@
             console.log('%c[Antlers of Hope] Website initialized. All content is static and ready for production hosting.', 'color:#6B4E31');
             
             // Optional: Preload a couple key images for smoothness
-            ['images/exterior-hero.jpg', 'images/interior-bar-wide.jpg'].forEach(src => {
+            ['images/exterior-hero.jpg', 'images/interior-bar-wide.jpg?v=2'].forEach(src => {
                 const i = new Image();
                 i.src = src;
             });
